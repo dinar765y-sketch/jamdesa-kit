@@ -1,0 +1,35 @@
+name: unpack
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - jamdesa-kit.zip
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack kit
+        run: |
+          set -eux
+          if [ ! -f jamdesa-kit.zip ]; then echo "jamdesa-kit.zip tidak ada"; exit 0; fi
+          unzip -o jamdesa-kit.zip
+          rm jamdesa-kit.zip
+          mkdir -p workflows-copy
+          for f in .github/workflows/*; do
+            [ -f "$f" ] || continue
+            if [ "$f" != ".github/workflows/unpack.yml" ]; then cp "$f" workflows-copy/; fi
+          done
+          ls -la
+          ls -la workflows-copy || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git reset -- .github/workflows/
+          git checkout -- .github/workflows/
+          git status --short
+          if git diff --cached --quiet; then echo "tidak ada perubahan"; exit 0; fi
+          git commit -m "Unpack jamdesa-kit [skip ci]"
+          git push
