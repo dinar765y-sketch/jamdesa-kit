@@ -1,0 +1,11 @@
+[hook] Pak Lurah diam-diam memajukan jam balai desa sepuluh menit, dan sejak itu tidak ada lagi warga yang terlambat.
+[setup] Dulu, setiap rapat desa selalu molor. Dijadwalkan pukul delapan, warga baru datang pukul delapan lewat seperempat.
+[try] Pak Lurah sudah menegur, mengumumkan, bahkan memukul kentongan. Tidak ada yang berubah.
+[act] Jadi suatu malam, ia memanjat menara dan memajukan jarum jam sepuluh menit.
+[effect] Rapat berikutnya, empat puluh warga datang tepat waktu.
+[gag] Anehnya, yang datang paling akhir justru Pak Lurah sendiri, karena jam di rumahnya tidak ikut dimajukan.
+[mech] Para psikolog menyebutnya kekeliruan perencanaan.
+[numbers] Mahasiswa memperkirakan skripsinya selesai dalam tiga puluh empat hari, kenyataannya lima puluh enam hari. Kita memang selalu meremehkan waktu.
+[turn] Lalu datang guru baru dari kota. Ia melihat jam balai desa salah, dan membetulkannya dengan sopan.
+[relapse] Seminggu kemudian, rapat molor lagi.
+[end] Malam itu, Pak Lurah kembali memanjat menara. Kali ini, ia memajukan jam rumahnya juga.

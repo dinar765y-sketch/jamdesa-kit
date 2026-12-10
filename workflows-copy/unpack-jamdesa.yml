@@ -1,0 +1,33 @@
+# Bootstrap: unpack jamdesa-kit.zip (upload via GitHub web UI) ke root repo, commit semua
+# KECUALI file workflow (GitHub menolak push Actions yang membuat/mengubah workflow;
+# workflow ditambah manual via web UI). Jalankan sekali: Actions > "Unpack Jamdesa".
+# PENTING: git reset workflow HARUS setelah git add -A, dan mencakup SEMUA .github/workflows/.
+name: Unpack Jamdesa
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack zip
+        run: |
+          ls -la jamdesa-kit.zip
+          unzip -o jamdesa-kit.zip
+          rm jamdesa-kit.zip
+          ls -la
+          test -f src/videos/04_jam_desa/script.txt && echo "04_jam_desa OK" || (echo "04_jam_desa MISSING"; exit 1)
+          grep -n "LOOK_DOF" src/engine/look/look.ts
+      - name: Commit unpacked tree (never workflow files)
+        run: |
+          git config user.name "jamdesa-kit-upload"
+          git config user.email "upload@local"
+          git add -A
+          git reset -q -- .github/workflows/
+          git checkout -- .github/workflows/ 2>/dev/null || true
+          git status --short | head -100
+          git commit -m "Jamdesa KIT (04_jam_desa)" || echo "nothing to commit"
+          git push
